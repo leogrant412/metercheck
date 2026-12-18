@@ -9,6 +9,12 @@ import {
 // Values
 pub fn audit_csv(String, String, interval? : Int32, minimum_history? : Int32, floor_kw? : Double, relative? : Double) -> Report raise
 
+pub fn findings_csv(Report) -> String
+
+pub fn rank_anomalies(Report) -> Array[LoadEvidence]
+
+pub fn summarize_quality(Report) -> QualitySummary
+
 // Errors
 
 // Types and methods
@@ -21,6 +27,31 @@ pub struct Finding {
   observed_kw : Double?
   baseline_kw : Double?
   threshold_kw : Double?
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct LoadEvidence {
+  minute : Int64
+  direction : String
+  observed_kw : Double
+  baseline_kw : Double
+  threshold_kw : Double
+  deviation_kw : Double
+  severity_ratio : Double
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct QualitySummary {
+  invalid_timestamp_rows : Int32
+  malformed_rows : Int32
+  duplicate_rows : Int32
+  out_of_order_rows : Int32
+  missing_power_rows : Int32
+  invalid_power_rows : Int32
+  missing_intervals : Int64
+  normal_rows : Int32
+  abnormal_rows : Int32
+  insufficient_baseline_rows : Int32
 }
 
 #derive(@debug.Debug, @json.ToJson)
