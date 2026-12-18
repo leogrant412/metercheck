@@ -1,0 +1,19 @@
+name: Native checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - run: moon check --deny-warn
+      - run: moon test --target native
+      - run: moon test --target native --release
+      - run: moon run cmd/main examples/training.csv examples/observations.csv > demo-output.json
+      - run: python3 examples/verify_demo.py demo-output.json
