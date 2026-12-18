@@ -1,0 +1,42 @@
+{
+  "interval_minutes": 15,
+  "training_rows": 672,
+  "observed_rows": 94,
+  "missing_intervals": "2",
+  "evaluated_rows": 93,
+  "normal_rows": 91,
+  "abnormal_rows": 2,
+  "insufficient_baseline_rows": 0,
+  "findings": [
+    {
+      "line": 50,
+      "minute": "10830",
+      "code": "missing_power",
+      "detail": "Power reading is unavailable"
+    },
+    {
+      "line": 27,
+      "minute": "10485",
+      "code": "missing_intervals",
+      "detail": "2 preceding intervals missing; investigate communication"
+    },
+    {
+      "line": 32,
+      "minute": "10560",
+      "code": "high_load",
+      "detail": "Deviation from prior daily slot median; verify operating conditions",
+      "observed_kw": 9.336,
+      "baseline_kw": 4.327,
+      "threshold_kw": 1.5144499999999999
+    },
+    {
+      "line": 75,
+      "minute": "11205",
+      "code": "low_load",
+      "detail": "Deviation from prior daily slot median; verify operating conditions",
+      "observed_kw": 0.1,
+      "baseline_kw": 2.726,
+      "threshold_kw": 0.9541
+    }
+  ]
+}
