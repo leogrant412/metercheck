@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "leogrant412/metercheck"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn audit_csv(String, String, interval? : Int32, minimum_history? : Int32, floor_kw? : Double, relative? : Double) -> Report raise
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug, @json.ToJson)
+pub struct Finding {
+  line : Int32
+  minute : Int64?
+  code : String
+  detail : String
+  observed_kw : Double?
+  baseline_kw : Double?
+  threshold_kw : Double?
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Reading {
+  line : Int32
+  minute : Int64
+  kw : Double?
+}
+
+#derive(@debug.Debug, @json.ToJson)
+pub struct Report {
+  interval_minutes : Int32
+  training_rows : Int32
+  observed_rows : Int32
+  missing_intervals : Int64
+  evaluated_rows : Int32
+  normal_rows : Int32
+  abnormal_rows : Int32
+  insufficient_baseline_rows : Int32
+  findings : Array[Finding]
+}
+
+// Type aliases
+
+// Traits
